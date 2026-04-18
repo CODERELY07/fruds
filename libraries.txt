@@ -1,0 +1,11 @@
+{
+    "name": "dev/fruds",
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    }
+}
+
+composer dump-autoload
+composer require vlucas/phpdotenv
