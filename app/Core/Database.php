@@ -37,6 +37,9 @@ class Database {
 
             self::$instance = new PDO($dsn, $user, $pass, $options);
 
+            self::$instance->exec("CREATE DATABASE IF NOT EXISTS `$db`");
+            
+            
         } catch (PDOException $e) {
             // Log error to a file instead of showing it to users
             error_log("Connection Error: " . $e->getMessage());

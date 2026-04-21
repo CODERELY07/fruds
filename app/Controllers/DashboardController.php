@@ -2,16 +2,20 @@
 
 namespace App\Controllers;
 
-use App\Helpers\AuthHelper; // 1. Import the helper
+use App\Helpers\AuthHelper; 
 
 class DashboardController {
     public function index() {
-        // 2. Call the helper at the very top of the method
         AuthHelper::auth(); 
 
-        // 3. If they passed the guard, show the view
         $name = $_SESSION['user_name'];
-        require_once "../views/dashboard.view.php";
+   
+        $title = "Dashboard";
+
+        ob_start();
+         require_once "../views/dashboard.view.php";
+        $content = ob_get_clean();
+        require_once "../views/layouts/main.php";
     }
 
     public function adminPanel() {

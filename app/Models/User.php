@@ -10,6 +10,7 @@
             $stmt->execute();
             return $stmt->fetchAll();
         }
+        
         public function findByEmail($email) {
             $db = Database::connect();
             $stmt = $db->prepare("SELECT * FROM users WHERE email = ?");

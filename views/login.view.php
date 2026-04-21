@@ -12,6 +12,7 @@
         <p class="text-gray-500 mb-6 text-sm">Please enter your details to sign in.</p>
         
         <form action="<?= BASE_URL ?>/login" method="POST" class="space-y-4">
+            <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] = bin2hex(random_bytes(32)) ?>">
             <div>
                 <label class="block text-sm font-medium text-gray-700">Email Address</label>
                 <input type="email" name="email" required class="w-full mt-1 p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition">

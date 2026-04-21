@@ -19,12 +19,6 @@ class UserSeeder {
                 'password' => password_hash('secret123', PASSWORD_DEFAULT),
                 'role'     => 'admin'
             ],
-            [
-                'name'     => 'Test User',
-                'email'    => 'user@example.com',
-                'password' => password_hash('password123', PASSWORD_DEFAULT),
-                'role'     => 'user'
-            ]
         ];
 
         $sql = "INSERT INTO users (name, email, password, role) VALUES (:name, :email, :password, :role)";

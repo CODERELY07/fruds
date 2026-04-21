@@ -27,4 +27,14 @@ class AuthHelper {
             die("Access Denied: Admins Only.");
         }
     }
+    public static function guestOnly() {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if (isset($_SESSION['user_id'])) {
+            header("Location: /fruds/public/dashboard");
+            exit;
+        }
+    }
 }
